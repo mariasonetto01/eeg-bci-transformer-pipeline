@@ -38,10 +38,15 @@ Both models process raw EEG epochs through parallel spatial and temporal Transfo
 eeg-bci-transformer-pipeline/
 ├── .github/                                # GitHub Actions CI workflows
 ├── docs/                                   # Sphinx documentation source files
-├── notebook/                               # Final notebooks with definitive results & evaluations
+├── notebook/                               
 │   └── train_val_F_CTrans/                 # Saved model weights and training checkpoints
-├── roadtrip/                               # Exploratory notebooks documenting design iterations
-│   └── saved_models/                       # Saved model weights and training checkpoints
+│   └── eeg-bci-transformer-pipeline.ipynb  # Final notebooks with definitive results & evaluations    
+├── roadtrip/                               
+│   └── filter_F_CTrans/                    # Saved model weights and training checkpoints using the best configuration from    eeg-bci-transformer-pipeline.ipynb
+│   └── filter_saved_models/                # Saved model weights and training checkpoints using the best configuration from    roadtrip.ipynb 
+│   └── saved_models/                       # Saved model weights and training checkpoints from roadtrip.ipynb 
+│   └── roadtrip.ipynb                      # Exploratory notebooks documenting design iterations
+│   └── Sub-8-Hz-Band-Control.ipynb         # Control experiment analyzing model behavior below 8 Hz
 ├── src/
 │   └── eeg_bci_transformer_pipeline/
 │       ├── __init__.py
@@ -49,7 +54,9 @@ eeg-bci-transformer-pipeline/
 │       ├── models.py                       # F_CTrans baseline & F_CTrans_modified architectures
 │       └── train.py                        # EEGTrainer loop, validation & EarlyStopper
 ├── tests/                                  # Unit tests
-├── config.yaml                             # Experiment & model hyperparameters configuration
+│   ├── test_datapreprocessing.py
+│   ├── test_models.py
+│   ├── test_train.py
 ├── noxfile.py                              # Automated linting (Ruff, Pylint), tests & docs sessions
 ├── pyproject.toml                          # Package metadata & build configuration
 ├── requirements.txt                        # Python dependencies
@@ -100,7 +107,7 @@ Full API references, architectural details, and usage guides are built with [Sph
 ---
 ## Experimental Workflow Overview
 
-First, raw EEG recordings are processed through the `EEGpreprocessing` module applying band-pass filtering in the sensorimotor rhythms (:math:`\mu` and :math:`\beta` bands), epoch extraction around cue annotations (``T1``, ``T2``) and partitioned via a **5-Fold `GroupKFold`** strategy grouped by subject ID. 
+First, raw EEG recordings are processed through the `EEGpreprocessing` module applying band-pass filtering in the sensorimotor rhythms (`\mu` and `\beta` bands), epoch extraction around cue annotations (``T1``, ``T2``) and partitioned via a **5-Fold `GroupKFold`** strategy grouped by subject ID. 
 This subject-independent split prevents data leakage, ensuring that z-score normalization statistics (`train_mean`, `train_std`) are computed exclusively on each training fold and applied strictly to unseen validation and test subjects.
 
 The modeling phase evaluates two dual-stream CNN-Transformer variants: the baseline `F_CTrans` architecture (Jin Xie et al., 2022), trained under its original fixed learning rate schedule (`MultiStepLR`) to establish a reference benchmark, and an enhanced version (`F_CTrans_modified`).

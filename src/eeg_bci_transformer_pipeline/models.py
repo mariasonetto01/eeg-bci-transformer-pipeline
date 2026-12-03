@@ -201,8 +201,8 @@ class SpatialCNN(nn.Module):
 
         x = self.pool1(x)  # Shape (batch_size, out_channels, num_channels, (time_points/32))
 
-        x = self.conv2(x)  # Shape (batch_size, out_channels, num_channels, (time_points/32)-15)
-        x = self.relu(x)  # Shape (batch_size, out_channels, num_channels, (time_points/32)-15))
+        x = self.conv2(x)  # Shape (batch_size, out_channels, num_channels, (time_points/32)-15+1)
+        x = self.relu(x)  # Shape (batch_size, out_channels, num_channels, (time_points/32)-15+1))
 
         # Reshape/permute dimensions to map features into a structure suitable
         # for sequential modeling
@@ -210,7 +210,7 @@ class SpatialCNN(nn.Module):
         x = x.mean(dim=-1)  # Average over the time dimension
 
         return (
-            x  # Shape (batch_size, out_channels, num_channels, reduced_time=(time_points/32)-15))
+            x  # Shape (batch_size, out_channels, num_channels)
         )
 
 
@@ -241,11 +241,11 @@ class TemporalCNN(nn.Module):
         # Add a channel dimension for Conv2d (requires 4 dimensions)
         x = x.unsqueeze(1)
 
-        x = self.conv1(x)  # Shape (batch_size, 1, num_channels, time_points)
-        x = self.relu(x)  # Shape (batch_size, out_channels, num_channels, time_points)
+        x = self.conv1(x)  # Shape (batch_size, 1, 1, time_points)
+        x = self.relu(x)  # Shape (batch_size, out_channels, 1, time_points)
         x = self.pool1(
             x
-        )  # Shape (batch_size, out_channels, num_channels, reduced_time= (time_points/8))
+        )  # Shape (batch_size, out_channels, 1, reduced_time= (time_points/8))
 
         # Squeeze the collapsed spatial dimension and permute for sequence modeling
         x = x.squeeze(2)  # Shape (batch_size, out_channels, reduced_time)

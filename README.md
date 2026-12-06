@@ -1,6 +1,12 @@
 # EEG BCI Transformer Pipeline
 
-**EEG BCI Transformer Pipeline** is an end-to-end deep learning framework written in Python, built on [PyTorch](https://pytorch.org/) and [MNE-Python](https://mne.tools/), specifically designed for **binary Motor Imagery (MI) EEG classification (left hand vs. right hand)** in Brain-Computer Interface (BCI) applications.
+Project developed for the *Computing Methods For Experimental Physics And Data Analysis* exam by **Maria Sonetto**.
+
+---
+
+## Overview
+
+**EEG BCI Transformer Pipeline** is a deep learning framework designed for the **binary classification (left hand vs. right hand) of Motor Imagery (MI)** EEG signals in Brain-Computer Interface (BCI) applications.
 
 The entire workflow, from EEG preprocessing and epoch extraction to model training and evaluation, is tailored for binary MI decoding. Within this shared binary pipeline, the project reproduces the **F_CTrans** architecture proposed by *Jin Xie et al. ("A Transformer-Based Approach Combining Deep Learning Network and Spatial-Temporal Information for Raw EEG Classification", IEEE TNSRE, 2022)* alongside a **modified architectural variant** (`F_CTrans_modified`).
 
@@ -62,7 +68,12 @@ eeg-bci-transformer-pipeline/
 ├── requirements.txt                        # Python dependencies
 └── README.md
 ```
+### Notes on Notebooks & Experiments
 
+* **`notebook/eeg-bci-transformer-pipeline.ipynb`**: Runs the **final setup** using a **0.5–30 Hz** bandpass filter and produces the definitive results and evaluations.
+* **`roadtrip/`**: Groups exploratory work:
+  * **`roadtrip.ipynb`**: Initial exploratory setup using an **8–30 Hz** bandpass filter .
+  * **`Sub-8-Hz-Band-Control.ipynb`**: Control experiment investigating model behavior in the frequency band **below 8 Hz** 
 ---
 
 ## Installation
@@ -85,17 +96,6 @@ source venv/bin/activate
 ```bash
 pip install -e .
 ```
----
-
-## Testing
-
-This project uses [Nox](https://nox.thea.codes/) to automate code quality checks, testing, and documentation builds.
-
-Run all checks (Ruff, Pylint, and Sphinx documentation) with:
-
-```bash
-nox -s ruff pylint docs
-```
 
 ---
 ## Documentation
@@ -107,14 +107,16 @@ Full API references, architectural details, and usage guides are built with [Sph
 ---
 ## Experimental Workflow Overview
 
-First, raw EEG recordings are processed through the `EEGpreprocessing` module applying band-pass filtering in the sensorimotor rhythms (`\mu` and `\beta` bands), epoch extraction around cue annotations (``T1``, ``T2``) and partitioned via a **5-Fold `GroupKFold`** strategy grouped by subject ID. 
-This subject-independent split prevents data leakage, ensuring that z-score normalization statistics (`train_mean`, `train_std`) are computed exclusively on each training fold and applied strictly to unseen validation and test subjects.
 
-The modeling phase evaluates two dual-stream CNN-Transformer variants: the baseline `F_CTrans` architecture (Jin Xie et al., 2022), trained under its original fixed learning rate schedule (`MultiStepLR`) to establish a reference benchmark, and an enhanced version (`F_CTrans_modified`).
+First, raw EEG recordings are processed through the `EEGpreprocessing` module applying band-pass filtering in the sensorimotor rhythms (`\mu` and `\beta` bands), epoch extraction around cue annotations (``T1``, ``T2``) and partitioned via a **5-Fold `GroupKFold`** strategy grouped by subject ID. Mean and standard deviation for z-score normalization (`train_mean`, `train_std`) are computed exclusively on each training fold and applied strictly to unseen validation subjects.
 
-Upon comparing both architectures and selecting the superior model, the workflow transitions to hyperparameter optimization.To identify an optimal regularization regime, a systematic Grid Search over learning rate, weight decay, and dropout is conducted across two splits (Folds 1 and 4), prioritizing a balanced trade-off between validation accuracy and loss stability.
+The modeling phase evaluates two CNN-Transformer variants: the baseline `F_CTrans` architecture (Jin Xie et al., 2022) and a modified version (`F_CTrans_modified`).
 
-Finally, using the optimal hyperparameter configuration, the selected model is trained across all **5 `GroupKFold` splits** via `EEGTrainer`, checkpointing the best-performing weights alongside the fold-specific normalization statistics. Generalization performance is ultimately assessed on the held-out test set through a **5-Fold Probability Ensemble**, averaging softmax predictions across all five models to reduce variance and produce robust final classifications.
+Upon comparing both architectures and selecting the superior model, the workflow transitions to hyperparameter optimization.
+To fine-tune the model hyperparameters, a systematic Grid Search over learning rate, weight decay, and dropout is conducted across two splits (Folds 1 and 4), prioritizing a balanced trade-off between validation accuracy and loss stability.bility.
+
+Finally, using the optimal hyperparameter configuration, the selected model is trained across all **5 `GroupKFold` splits** via `EEGTrainer`, checkpointing the best-performing weights alongside the fold-specific normalization statistics.
+Generalization performance is ultimately assessed on the test set through a **5-Fold Probability Ensemble**, averaging softmax predictions across all five models to reduce variance and produce robust final classifications.
 
 ---
 ## Experimental Results
@@ -145,3 +147,13 @@ The table below summarizes the architectural parameters and optimal hyperparamet
 ### Test Set Performance
 
 ![Test Set Classification Metrics (5-Fold Ensemble)](notebook/test_ensemble_metrics.png)
+
+
+---
+
+## References
+
+## References
+
+* J. Xie *et al.*, "A Transformer-Based Approach Combining Deep Learning Network and Spatial-Temporal Information for Raw EEG Classification," *IEEE Transactions on Neural Systems and Rehabilitation Engineering*, vol. 30, pp. 2126–2136, 2022. DOI: [10.1109/TNSRE.2022.3194600](https://doi.org/10.1109/TNSRE.2022.3194600)
+* A. Al-Saegh, S. A. Dawwd, and J. M. Abdul-Jabbar, "Deep Learning Techniques for Classification of Electroencephalogram (EEG) Motor Imagery (MI) Signals: A Review," *Neural Computing and Applications*, vol. 35, no. 1, 2021. DOI: [10.1007/s00521-021-06352-5](https://doi.org/10.1007/s00521-021-06352-5)

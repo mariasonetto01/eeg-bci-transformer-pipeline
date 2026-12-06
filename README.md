@@ -153,7 +153,5 @@ The table below summarizes the architectural parameters and optimal hyperparamet
 
 ## References
 
-## References
-
 * J. Xie *et al.*, "A Transformer-Based Approach Combining Deep Learning Network and Spatial-Temporal Information for Raw EEG Classification," *IEEE Transactions on Neural Systems and Rehabilitation Engineering*, vol. 30, pp. 2126–2136, 2022. DOI: [10.1109/TNSRE.2022.3194600](https://doi.org/10.1109/TNSRE.2022.3194600)
 * A. Al-Saegh, S. A. Dawwd, and J. M. Abdul-Jabbar, "Deep Learning Techniques for Classification of Electroencephalogram (EEG) Motor Imagery (MI) Signals: A Review," *Neural Computing and Applications*, vol. 35, no. 1, 2021. DOI: [10.1007/s00521-021-06352-5](https://doi.org/10.1007/s00521-021-06352-5)

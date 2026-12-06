@@ -1,10 +1,10 @@
 EEG BCI Transformer Pipeline documentation
 ==========================================
 
-**EEG BCI Transformer Pipeline** is an end-to-end deep learning framework written in Python,
-built on `PyTorch <https://pytorch.org/>`_ and `MNE-Python <https://mne.tools/>`_, specifically
-designed for **binary Motor Imagery (MI) EEG classification (left hand vs. right hand)** in
-Brain-Computer Interface (BCI) applications.
+
+**EEG BCI Transformer Pipeline** is a deep learning framework designed for the **binary 
+classification (left hand vs. right hand) of Motor Imagery (MI)** EEG signals 
+in Brain-Computer Interface (BCI) applications.
 
 The entire workflow, from EEG preprocessing and epoch extraction to model training and
 evaluation, is built around binary MI decoding. Within this shared binary pipeline, the project

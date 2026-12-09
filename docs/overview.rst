@@ -15,9 +15,9 @@ The pipeline is structured into three modular stages:
    epoch extraction around cue annotations (``T1``, ``T2``) wrapped in a PyTorch ``Dataset``.
 
 2. **Hybrid CNN-Transformer Architectures** (``models``):
-   * ``F_CTrans`` & ``F_CTrans_modified``: Hybrid neural network architectures combining
-   convolutional layers and Transformer blocks for EEG signal modeling..
-
+   ``F_CTrans`` & ``F_CTrans_modified``: Hybrid neural network architectures combining
+   convolutional layers and Transformer blocks for EEG signal modeling.
+   
 3. **Training & Evaluation** (``train``):
    Modular PyTorch training loop (``EEGTrainer``) supporting learning rate
    scheduling, model checkpointing, and optional early stopping (``EarlyStopping``).

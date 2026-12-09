@@ -29,7 +29,7 @@ The project uses the **[PhysioNet EEG Motor Movement/Imagery Dataset](https://do
 
 Both models process raw EEG epochs through parallel spatial and temporal Transformer streams, differing in feature pooling, normalization, and classification head design:
 
-| Component | `F_CTrans` (Baseline — Xie et al., 2022) | `F_CTrans_modified` (Custom Variant) |
+| Component | `F_CTrans` (Xie et al., 2022) | `F_CTrans_modified`  |
 | :--- | :--- | :--- |
 | **Feature Extraction** | Parallel Spatial & Temporal Conv + Transformer Encoders | Parallel Spatial & Temporal Conv + Transformer Encoders |
 | **Stream Pooling** | Global Average Pooling (`Mean`) | Dual Global Pooling (`Mean + Max` concatenated) |
@@ -116,7 +116,7 @@ Upon comparing both architectures and selecting the superior model, the workflow
 To fine-tune the model hyperparameters, a systematic Grid Search over learning rate, weight decay, and dropout is conducted across two splits (Folds 1 and 4), prioritizing a balanced trade-off between validation accuracy and loss stability.bility.
 
 Finally, using the optimal hyperparameter configuration, the selected model is trained across all **5 `GroupKFold` splits** via `EEGTrainer`, checkpointing the best-performing weights alongside the fold-specific normalization statistics.
-Generalization performance is ultimately assessed on the test set through a **5-Fold Probability Ensemble**, averaging softmax predictions across all five models to reduce variance and produce robust final classifications.
+Generalization performance is ultimately assessed on the test set through a **5-Fold Probability Ensemble**, averaging softmax predictions across all five models. 
 
 ---
 ## Experimental Results

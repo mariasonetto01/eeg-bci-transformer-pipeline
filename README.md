@@ -53,6 +53,7 @@ eeg-bci-transformer-pipeline/
 │   └── saved_models/                       # Saved model weights and training checkpoints from roadtrip.ipynb 
 │   └── roadtrip.ipynb                      # Exploratory notebooks documenting design iterations
 │   └── Sub-8-Hz-Band-Control.ipynb         # Control experiment analyzing model behavior below 8 Hz
+├── report/                                 # Final project report (in English and in Italian)
 ├── src/
 │   └── eeg_bci_transformer_pipeline/
 │       ├── __init__.py
